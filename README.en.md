@@ -6,7 +6,7 @@ View, revoke, or restore dsh-cua application access from OpenCode Desktop and TU
 
 ## Installation
 
-The permission panels support Windows, OpenCode V2 (verified with v2.6.3), and the default JSON permission store in dsh-cua `0.3.0-rc.3`. Desktop requires GUI plugin contract 1.21 or a later 1.x version. The default setup uses Node.js on PATH and an npm installation of `@deepseek-ai/dsh`.
+The permission panels support Windows, OpenCode V2, and the default JSON permission store in dsh-cua `0.3.0-rc.3`. The current plugin version, v0.1.2, is compatible with OpenCode v2.6.4 and has been verified in Desktop and TUI. Desktop requires GUI plugin contract 1.21 or a later 1.x version. The default setup uses Node.js on PATH and an npm installation of `@deepseek-ai/dsh`.
 
 ### Install the OpenCode plugin
 

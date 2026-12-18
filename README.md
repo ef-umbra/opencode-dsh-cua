@@ -6,7 +6,7 @@
 
 ## 安装
 
-权限面板支持 Windows、OpenCode V2（已验证 v2.6.3）和 dsh-cua `0.3.0-rc.3` 的默认 JSON 权限库。Desktop 需要 GUI 插件契约 1.21 或更新的 1.x 版本。默认使用 PATH 中的 Node.js 和通过 npm 安装的 `@deepseek-ai/dsh`。
+权限面板支持 Windows、OpenCode V2 和 dsh-cua `0.3.0-rc.3` 的默认 JSON 权限库。当前插件版本 v0.1.2 兼容 OpenCode v2.6.4，已在 Desktop 和 TUI 验证。Desktop 需要 GUI 插件契约 1.21 或更新的 1.x 版本。默认使用 PATH 中的 Node.js 和通过 npm 安装的 `@deepseek-ai/dsh`。
 
 ### 安装 OpenCode 插件
 
