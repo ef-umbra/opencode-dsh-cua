@@ -1,0 +1,17 @@
+{
+  "name": "opencode-dsh-cua",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    ".": "./server.mjs",
+    "./gui-experimental": "./gui/plugin.toml",
+    "./tui": "./tui.mjs"
+  },
+  "files": ["gui", "server.mjs", "skills", "tui.mjs", "README.en.md", "AGENTS.md", "CHANGELOG.md"],
+  "dependencies": {
+    "@opencode/plugin": "^2.6.3"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

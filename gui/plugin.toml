@@ -1,0 +1,7 @@
+id = "opencode-dsh-cua"
+name = "opencode-dsh-cua"
+version = "0.1.0"
+contract = "1.21"
+description = "在 OpenCode 左栏管理 dsh-cua 的应用访问权限"
+os = ["windows"]
+capabilities = ["process"]
