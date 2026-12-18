@@ -21,29 +21,30 @@ module.exports = async function managePermissions(options) {
       && isRevision(session.revision) && ["allow", "deny", "ask"].includes(session.decision))
 
   const dshHome = options.dshHome || process.env.DSH_HOME?.trim() || join(homedir(), ".dsh")
-  if (!isAbsolute(dshHome)) throw new Error("dshHome 必须是绝对路径")
+  if (!isAbsolute(dshHome)) throw failure("INVALID_HOME")
   const profilePath = join(dshHome, "profiles", "cua-mcp")
   let profileDirectory
   try {
     profileDirectory = await realpath(profilePath)
   } catch (error) {
     if (error.code !== "ENOENT") throw error
-    throw new Error("找不到 dsh 的 cua-mcp profile。请检查 OpenCode 的 dsh-cua MCP 配置或插件的 dshHome 设置。")
+    throw failure("PROFILE_MISSING")
   }
 
   const packageDir = options.dshPackageDir || defaultPackageDirectory()
-  if (!isAbsolute(packageDir)) throw new Error("dshPackageDir 必须是绝对路径")
+  if (!isAbsolute(packageDir)) throw failure("INVALID_PACKAGE_DIR")
   const requireDsh = createRequire(join(packageDir, "package.json"))
   const supportedVersion = "0.3.0-rc.3"
-  let version
+  let cuaVersion, atomicVersion
   try {
-    version = requireDsh("@deepseek-ai/dsh-cua/package.json").version
+    cuaVersion = requireDsh("@deepseek-ai/dsh-cua/package.json").version
+    atomicVersion = requireDsh("@deepseek-ai/dsh-atomic-write/package.json").version
   } catch (error) {
     if (error.code !== "MODULE_NOT_FOUND") throw error
-    throw new Error("找不到已安装的 dsh-cua。请检查插件的 dshPackageDir 设置。")
+    throw failure("PACKAGE_MISSING")
   }
-  if (version !== supportedVersion || requireDsh("@deepseek-ai/dsh-atomic-write/package.json").version !== supportedVersion) {
-    throw new Error(`当前插件支持 dsh-cua ${supportedVersion}，已检测到 ${version}。`)
+  if (cuaVersion !== supportedVersion || atomicVersion !== supportedVersion) {
+    throw failure("UNSUPPORTED_VERSION", { supported: supportedVersion, cua: cuaVersion, atomic: atomicVersion })
   }
   const { withFileLock, writeFileAtomic } = requireDsh("@deepseek-ai/dsh-atomic-write")
   const unit = `cua_permissions_${hash(profileDirectory)}`
@@ -55,7 +56,7 @@ module.exports = async function managePermissions(options) {
     return withProfileLock(async () => project(groups(await readStore())))
   }
   if (!["allow", "revoke", "ask"].includes(options.action) || !isId(options.id) || !isId(options.version)) {
-    throw new Error("无效的应用权限操作")
+    throw failure("INVALID_ACTION")
   }
 
   const members = await withProfileLock(async () => selectedGroup(await readStore()).map(([id]) => id).sort())
@@ -109,11 +110,16 @@ module.exports = async function managePermissions(options) {
       if (error.code === "ENOENT") return null
       throw error
     }
-    const document = JSON.parse(text)
+    let document
+    try {
+      document = JSON.parse(text)
+    } catch {
+      throw failure("INVALID_STORE")
+    }
     if (document?.unit?.name !== unit || document.unit.version !== 1 || !isObject(document.tables)
       || document.global?.migrated !== true || !isObject(document.global.applications)
       || !Object.entries(document.global.applications).every(([id, app]) => isApplication(app, id))) {
-      throw new Error("dsh-cua 权限记录格式不兼容")
+      throw failure("INVALID_STORE")
     }
     return document
   }
@@ -179,6 +185,10 @@ module.exports = async function managePermissions(options) {
   }
 
   function stale() {
-    return new Error("应用权限已发生变化，请刷新后重试。")
+    return failure("STALE_PERMISSION")
+  }
+
+  function failure(code, args) {
+    return Object.assign(new Error(code), { code, args })
   }
 }

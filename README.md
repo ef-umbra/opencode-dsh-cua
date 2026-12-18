@@ -56,6 +56,8 @@ opencode plugin add github:ef-umbra/opencode-dsh-cua
 
 ## 使用
 
+插件界面提供简体中文和英文。Desktop 跟随 OpenCode 的界面语言，选择跟随系统时由 OpenCode 读取系统设置。TUI 在启动时依次读取 `LC_ALL`、`LC_MESSAGES`、`LANG`，都未设置时读取 Windows 界面语言。中文环境显示简体中文，其余语言显示英文。`skillLanguage` 控制 Agent 使用的 Skill 语言。
+
 - **Desktop**　在左栏底部点击光标图标「自动电脑操作」，或在命令面板搜索「自动电脑操作 · 应用权限」。
 - **TUI**　输入 `/dsh-cua`，或在命令面板搜索同名命令。用方向键选择应用，按 Enter 查看操作，按 Esc 返回。「刷新」会重新读取权限库。
 - **Agent**　在提示词里输入 `@dsh-cua` 显式加载当前语言的操作 Skill（[简体中文](skills/dsh-cua/SKILL.md) / [English](skills/dsh-cua/SKILL.en.md)）。Agent 遇到桌面操作任务时也可以加载它。实际桌面操作由已连接的 dsh-cua MCP 执行。

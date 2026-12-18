@@ -2,26 +2,23 @@ const plugin = require("@opencode/plugin")
 const ui = require("@opencode/ui")
 const managePermissions = require("./permissions")
 
-const TITLE = "自动电脑操作"
 const DIALOG_ID = "permissions"
-const STATUS = {
-  denied: "已拒绝",
-  ask: "下次询问",
-}
 const MUTED = Object.freeze({ size: 13, color: "text-weak" })
 const ROW = Object.freeze({ w: "full", align: "center", gap: 12, px: 12, py: 8, minH: 44 })
 
 module.exports = plugin.defineWindow((ctx) => {
-  const { App, Dialog, Process } = ctx.services
+  const { App, Dialog, I18n, Process } = ctx.services
   const changed = ctx.CreateSignal()
+  const t = (key, args) => I18n.T(key, args)
+  const errorText = ({ code, args }) => t(typeof code === "string" && I18n.Has(code) ? code : "STORE_ERROR", args)
   let rows = null
   let busy = false
-  let error = ""
+  let error = null
 
   async function update(action, row) {
     if (busy) return
     busy = true
-    error = ""
+    error = null
     changed.Fire()
     try {
       const options = {
@@ -33,25 +30,30 @@ module.exports = plugin.defineWindow((ctx) => {
       }
       const script = `(${managePermissions.toString()})(${JSON.stringify(options)}).then(
         apps => process.stdout.write(JSON.stringify({ apps })),
-        error => process.stdout.write(JSON.stringify({ error: error.message }))
+        error => process.stdout.write(JSON.stringify({ error: { code: error.code, args: error.args } }))
       )`
       const result = await Process.RunAsync({
         program: ctx.options.nodePath || "node",
         args: ["--input-type=commonjs", "-"],
         stdin: script,
         timeout: 12,
-      })
+      }).catch(() => ({ ok: false }))
       if (!result.ok) {
-        throw new Error(result.timedOut ? "读取权限超时，请重试。" : result.error || "权限程序运行失败。请检查 Node.js 是否可用。")
+        throw { code: result.timedOut ? "PERMISSIONS_TIMEOUT" : "PROCESS_FAILED" }
       }
-      const response = JSON.parse(result.stdout)
-      if (response.error) throw new Error(response.error)
-      if (!Array.isArray(response.apps)) throw new Error("权限程序返回了无法识别的结果。")
+      let response
+      try {
+        response = JSON.parse(result.stdout)
+      } catch {
+        throw { code: "INVALID_RESPONSE" }
+      }
+      if (response?.error) throw response.error
+      if (!Array.isArray(response?.apps)) throw { code: "INVALID_RESPONSE" }
       rows = response.apps
-      if (action !== "list") App.Announce(`${row.name}的权限已更新`)
+      if (action !== "list") App.Announce(t("updated", row))
     } catch (cause) {
-      error = cause.message || String(cause)
-      App.Announce(`应用权限操作失败。${error}`)
+      error = cause ?? { code: "STORE_ERROR" }
+      App.Announce(t("failed", { detail: errorText(error) }))
     } finally {
       busy = false
       changed.Fire()
@@ -69,8 +71,8 @@ module.exports = plugin.defineWindow((ctx) => {
     const actions = []
     if (row.state === "denied") {
       actions.push(ui.button({
-        text: "再次询问",
-        label: `下次访问${row.name}时再次询问`,
+        text: t("askAgain"),
+        label: t("askAgainLabel", row),
         variant: "ghost",
         size: "small",
         disabled,
@@ -80,14 +82,14 @@ module.exports = plugin.defineWindow((ctx) => {
     actions.push(ui.switch({
       checked,
       disabled,
-      label: `${row.name}的操控权限`,
-      help: checked ? "取消授权并阻止后续访问" : "始终允许 OpenCode 操控此应用",
+      label: t("permissionLabel", row),
+      help: t(checked ? "revokeHelp" : "allowHelp"),
       onChange: ({ checked: enabled }) => {
         if (typeof enabled === "boolean" && enabled !== checked) return update(enabled ? "allow" : "revoke", row)
       },
     }))
     const label = [ui.text(row.name, { size: 14, weight: "medium", truncate: true, help: row.name })]
-    if (STATUS[row.state]) label.push(ui.text(STATUS[row.state], { size: 12, color: "text-weak" }))
+    if (!checked) label.push(ui.text(t(row.state), { size: 12, color: "text-weak" }))
     return ui.row(ROW, { key: row.id }, [ui.col({ gap: 3, grow: 1, minW: 0, shrink: true }, label), ...actions])
   }
 
@@ -99,13 +101,12 @@ module.exports = plugin.defineWindow((ctx) => {
     ])
   }
 
-  ctx.AddCommand({ id: "open", title: "自动电脑操作 · 应用权限", run: open })
   ctx.AddSlot({
     id: "sidebar",
     at: "sidebar.footer",
-    render: (view) => view.Memo("entry", 0, () => ui.row({
+    render: (view) => view.Memo("entry", t("sidebar"), () => ui.row({
       role: "button",
-      label: TITLE,
+      label: t("sidebar"),
       focusable: true,
       w: "full",
       h: 28,
@@ -120,34 +121,51 @@ module.exports = plugin.defineWindow((ctx) => {
       onPress: open,
     }, [
       ui.icon("cursor", { size: 16, color: "text-faint", hoverGroupColor: "text-chrome" }),
-      ui.text(TITLE, { size: 13, color: "text-faint", hoverGroupColor: "text-chrome", truncate: true, shrink: true }),
+      ui.text(t("sidebar"), { size: 13, color: "text-faint", hoverGroupColor: "text-chrome", truncate: true, shrink: true }),
     ])),
   })
-  ctx.AddDialog({
+  const registerCommand = () => ctx.AddCommand({ id: "open", title: t("title"), run: open })
+  const registerDialog = () => ctx.AddDialog({
     id: DIALOG_ID,
-    title: "自动电脑操作 · 应用权限",
+    title: t("title"),
     size: "tall",
     render: (view) => view.Memo("permissions", changed.Version(), () => {
       const content = [ui.row({ w: "full", align: "center", gap: 16, justify: "between" }, [
-        ui.text("管理 OpenCode 通过 dsh-cua 操控应用的权限。", MUTED, { grow: 1, shrink: true, wrap: true, lineHeight: 20 }),
-        ui.button({ text: "刷新", size: "small", variant: "ghost", disabled: busy, onPress: () => update("list") }),
+        ui.text(t("intro"), MUTED, { grow: 1, shrink: true, wrap: true, lineHeight: 20 }),
+        ui.button({ text: t("refresh"), size: "small", variant: "ghost", disabled: busy, onPress: () => update("list") }),
       ])]
       if (error) {
-        content.push(ui.text(error, { color: "status-danger", wrap: true }))
+        content.push(ui.text(errorText(error), { color: "status-danger", wrap: true }))
       } else if (busy && !rows) {
-        content.push(ui.text("正在读取应用权限…", MUTED))
+        content.push(ui.text(t("loading"), MUTED))
       }
       if (rows) {
         const sections = [
-          renderSection("会话允许", rows.filter((row) => row.state === "session"), "暂无会话授权"),
-          renderSection("始终允许", rows.filter((row) => row.state === "allowed"), "暂无长期授权"),
+          renderSection(t("session"), rows.filter((row) => row.state === "session"), t("noSessions")),
+          renderSection(t("allowed"), rows.filter((row) => row.state === "allowed"), t("noGrants")),
         ]
         const other = rows.filter((row) => row.state === "denied" || row.state === "ask")
-        if (other.length) sections.push(renderSection("其他授权状态", other))
+        if (other.length) sections.push(renderSection(t("other"), other))
         content.push(ui.col({ w: "full", maxH: 392, minH: 0, shrink: true, scrollY: true, gap: 14 }, sections))
       }
       return ui.col({ w: "full", gap: 18, pad: 20 }, content)
     }),
+  })
+  let command = registerCommand()
+  let dialog = registerDialog()
+  let title = t("title")
+  App.LocaleChanged.Connect(() => {
+    const nextTitle = t("title")
+    if (nextTitle === title) return
+    title = nextTitle
+    const wasOpen = Dialog.IsOpen(DIALOG_ID)
+    if (wasOpen) Dialog.Close()
+    command.Withdraw()
+    dialog.Withdraw()
+    command = registerCommand()
+    dialog = registerDialog()
+    changed.Fire()
+    if (wasOpen) Dialog.Open(DIALOG_ID)
   })
   ctx.FocusChanged.Connect((focused) => {
     if (focused && Dialog.IsOpen(DIALOG_ID)) return update("list")

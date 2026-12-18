@@ -56,10 +56,10 @@ To customize the plugin, use an object for its existing `plugins` entry. For exa
 
 ## Usage
 
-The plugin UI currently uses Chinese labels.
+The plugin UI supports Simplified Chinese and English. Desktop follows the OpenCode interface language, which can follow the system setting. At startup, TUI checks `LC_ALL`, `LC_MESSAGES`, then `LANG`, and uses the Windows display language when none is set. Chinese locales use Simplified Chinese and all other locales use English. `skillLanguage` controls the skill language used by the agent.
 
-- **Desktop** — Click the cursor icon labeled **自动电脑操作** at the bottom of the left sidebar, or search for **自动电脑操作 · 应用权限** in the command palette.
-- **TUI** — Enter `/dsh-cua`, or search for **自动电脑操作 · 应用权限** in the command palette. Use the arrow keys to select an app, Enter to see its actions, and Esc to go back. Choose **刷新** to reload the permission list.
+- **Desktop** — Click the cursor icon labeled **Computer Use** at the bottom of the left sidebar, or search for **Computer Use · App Permissions** in the command palette.
+- **TUI** — Enter `/dsh-cua`, or search for **Computer Use · App Permissions** in the command palette. Use the arrow keys to select an app, Enter to see its actions, and Esc to go back. Choose **Refresh** to reload the permission list.
 - **Agent** — Include `@dsh-cua` in a prompt to load the selected operating skill ([English](skills/dsh-cua/SKILL.en.md) / [简体中文](skills/dsh-cua/SKILL.md)). Agents can also load it when handling desktop tasks. The connected dsh-cua MCP server performs the desktop operations.
 
 Desktop and TUI share the local `cua-mcp` permission store. The panel shows session grants (**会话允许**) and persistent grants (**始终允许**) separately, with denied or pending decisions below them. Session grant records can include MCP connections that have already ended.
