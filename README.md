@@ -6,7 +6,7 @@
 
 ## 安装
 
-权限面板支持 Windows、OpenCode V2 和 dsh-cua `0.3.0-rc.3` 的默认 JSON 权限库。当前插件版本 v0.1.2 兼容 OpenCode v2.6.4，已在 Desktop 和 TUI 验证。Desktop 需要 GUI 插件契约 1.21 或更新的 1.x 版本。默认使用 PATH 中的 Node.js 和通过 npm 安装的 `@deepseek-ai/dsh`。
+权限面板支持 Windows、OpenCode V2 和 dsh-cua 的默认 JSON 权限库。当前插件版本 v0.1.3 兼容 OpenCode v2.6.4（已在 Desktop 和 TUI 验证），并支持 dsh-cua `0.3.0-rc.3` 和 `0.3.0-rc.4`。Desktop 需要 GUI 插件契约 1.21 或更新的 1.x 版本。默认使用 PATH 中的 Node.js 和通过 npm 安装的 `@deepseek-ai/dsh`。
 
 ### 安装 OpenCode 插件
 
@@ -22,7 +22,7 @@ opencode plugin add github:ef-umbra/opencode-dsh-cua
 
 ### 连接 dsh-cua MCP
 
-在 OpenCode 的全局配置中连接 `dsh --profile cua-mcp`。将下面的 `mcp.servers.dsh-cua` 条目合并到现有配置中。`DSH_CUA_CONSENT=elicit` 会让需要新授权的请求弹出审批。 [DSH CUA MCP 官方文档](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/computer-use/cua-mcp/README.zh.md)
+在 OpenCode 的全局配置中连接 `dsh --profile cua-mcp`。将下面的 `mcp.servers.dsh-cua` 条目合并到现有配置中。`DSH_CUA_CONSENT=elicit` 会让需要新授权的请求弹出审批。 [DSH CUA MCP 官方文档](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/computer-use/cua-mcp/README.zh.md)
 
 ```json
 {
@@ -94,8 +94,8 @@ Desktop 和 TUI 使用同一份本机 `cua-mcp` 权限库。「会话允许」�
 
 ## 致谢
 
-- 感谢 **DeepSeek Harness（DSH）** 团队及贡献者提供 Harness 和 `cua-mcp` profile，让 OpenCode 可以通过 MCP 接入桌面操作。左栏光标图标改编自 DSH 的 `cursor-outline`，其版权与 MIT 许可声明随本项目保留。 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) · [图标源码](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/client/ui-primitives/src/client/icons/artwork.ts)
-- 感谢 **dsh-cua** 的维护者和贡献者提供原生桌面操作 API、应用授权机制、MCP 接入和操作文档。本插件的权限面板对接 dsh-cua 的授权记录，中英文 Skill 参考了上游操作指南。 [dsh-cua](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/packages/computer-use/cua) · [dsh-cua MCP](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/packages/computer-use/cua-mcp)
+- 感谢 **DeepSeek Harness（DSH）** 团队及贡献者提供 Harness 和 `cua-mcp` profile，让 OpenCode 可以通过 MCP 接入桌面操作。左栏光标图标改编自 DSH 的 `cursor-outline`，其版权与 MIT 许可声明随本项目保留。 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) · [图标源码](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/client/ui-primitives/src/client/icons/artwork.ts)
+- 感谢 **dsh-cua** 的维护者和贡献者提供原生桌面操作 API、应用授权机制、MCP 接入和操作文档。本插件的权限面板对接 dsh-cua 的授权记录，中英文 Skill 参考了上游操作指南。 [dsh-cua](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4/packages/computer-use/cua) · [dsh-cua MCP](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4/packages/computer-use/cua-mcp)
 - 感谢 **OpenCode** 团队和贡献者提供 Desktop、TUI 和 Skill 注册所用的插件接口。 [OpenCode 插件文档](https://opencode.ai/docs/build/plugins)
 
 ## 许可证

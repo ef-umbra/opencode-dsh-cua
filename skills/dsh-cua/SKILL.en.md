@@ -46,7 +46,7 @@ Read this entire skill before calling any dsh-cua tool. The MCP service may pref
 
 ## References
 
-- Review detailed operating and handover rules in the [DSH Computer Use Skill](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/computer-use/cua/assets/computer-use.md).
-- Check providers, session grants, and lifecycle in the [DSH Computer Use subsystem documentation](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/docs/subsystems/computer-use.md).
-- Check OS permissions, platform limits, and the helper in the [DSH Computer Use guide](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/docs/user/guide/computer-use.md).
-- Check external MCP setup, approval, and reset behavior in the [DSH CUA MCP documentation](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/computer-use/cua-mcp/README.md). Use `cua_get_api_reference` for runtime signatures.
+- Review detailed operating and handover rules in the [DSH Computer Use Skill](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/computer-use/cua/assets/computer-use.md).
+- Check providers, session grants, and lifecycle in the [DSH Computer Use subsystem documentation](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/docs/subsystems/computer-use.md).
+- Check OS permissions, platform limits, and the helper in the [DSH Computer Use guide](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/docs/user/guide/computer-use.md).
+- Check external MCP setup, approval, and reset behavior in the [DSH CUA MCP documentation](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/computer-use/cua-mcp/README.md). Use `cua_get_api_reference` for runtime signatures.

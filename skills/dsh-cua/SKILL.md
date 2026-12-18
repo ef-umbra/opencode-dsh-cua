@@ -46,7 +46,7 @@ description: 在 OpenCode 中使用 dsh-cua MCP 观察或操作 macOS、Windows 
 
 ## 按需查阅
 
-- 核对操作和交接细节，查阅 [DSH Computer Use Skill](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/computer-use/cua/assets/computer-use.md)。
-- 排查提供方、会话授权和生命周期，查阅 [DSH 计算机操作子系统](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/docs/subsystems/computer-use.zh.md)。
-- 排查系统权限、平台限制和 helper，查阅 [DSH 自动电脑操作指南](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/docs/user/guide/computer-use.zh.md)。
-- 核对外部 MCP 的配置、审批和重置语义，查看 [DSH CUA MCP 文档](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/computer-use/cua-mcp/README.zh.md)。运行时签名以 `cua_get_api_reference` 为准。
+- 核对操作和交接细节，查阅 [DSH Computer Use Skill](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/computer-use/cua/assets/computer-use.md)。
+- 排查提供方、会话授权和生命周期，查阅 [DSH 计算机操作子系统](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/docs/subsystems/computer-use.zh.md)。
+- 排查系统权限、平台限制和 helper，查阅 [DSH 自动电脑操作指南](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/docs/user/guide/computer-use.zh.md)。
+- 核对外部 MCP 的配置、审批和重置语义，查看 [DSH CUA MCP 文档](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/computer-use/cua-mcp/README.zh.md)。运行时签名以 `cua_get_api_reference` 为准。

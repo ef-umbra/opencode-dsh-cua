@@ -117,3 +117,25 @@ test("rejects unsupported storage versions and simultaneous stale permission wri
   assert.deepEqual(Object.keys(chinese).sort(), Object.keys(english).sort())
   assert.deepEqual(traditionalLocale, chinese)
 })
+
+test("rejects unsupported or mismatched DSH package versions", async (t) => {
+  const { options } = await fixture(t, {})
+  const packages = async (cuaVersion, atomicVersion) => {
+    const root = await mkdtemp(join(tmpdir(), "opencode-cua-dsh-"))
+    t.after(() => rm(root, { recursive: true, force: true }))
+    for (const [name, version] of [["dsh-cua", cuaVersion], ["dsh-atomic-write", atomicVersion]]) {
+      const directory = join(root, "node_modules", "@deepseek-ai", name)
+      await mkdir(directory, { recursive: true })
+      await writeFile(join(directory, "package.json"), JSON.stringify({ name: `@deepseek-ai/${name}`, version }))
+    }
+    return root
+  }
+  for (const [cua, atomic] of [["0.3.0-rc.2", "0.3.0-rc.2"], ["0.3.0-rc.5", "0.3.0-rc.5"], ["0.3.0-rc.3", "0.3.0-rc.4"]]) {
+    const dshPackageDir = await packages(cua, atomic)
+    await assert.rejects(managePermissions({ ...options, dshPackageDir, action: "list" }), (error) => {
+      assert.equal(error.code, "UNSUPPORTED_VERSION")
+      assert.deepEqual(error.args, { supported: "0.3.0-rc.3 / 0.3.0-rc.4", cua, atomic })
+      return true
+    })
+  }
+})

@@ -6,7 +6,7 @@ View, revoke, or restore dsh-cua application access from OpenCode Desktop and TU
 
 ## Installation
 
-The permission panels support Windows, OpenCode V2, and the default JSON permission store in dsh-cua `0.3.0-rc.3`. The current plugin version, v0.1.2, is compatible with OpenCode v2.6.4 and has been verified in Desktop and TUI. Desktop requires GUI plugin contract 1.21 or a later 1.x version. The default setup uses Node.js on PATH and an npm installation of `@deepseek-ai/dsh`.
+The permission panels support Windows, OpenCode V2, and the default JSON permission stores in dsh-cua. The current plugin version, v0.1.3, is compatible with OpenCode v2.6.4 (verified in Desktop and TUI) and supports dsh-cua `0.3.0-rc.3` and `0.3.0-rc.4`. Desktop requires GUI plugin contract 1.21 or a later 1.x version. The default setup uses Node.js on PATH and an npm installation of `@deepseek-ai/dsh`.
 
 ### Install the OpenCode plugin
 
@@ -22,7 +22,7 @@ If you cloned the repository or extracted its source from GitHub, use the absolu
 
 ### Connect dsh-cua MCP
 
-Connect `dsh --profile cua-mcp` in your global OpenCode configuration. Merge the `mcp.servers.dsh-cua` entry below into the existing configuration. `DSH_CUA_CONSENT=elicit` prompts the user when a new request needs approval. [DSH CUA MCP documentation](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/computer-use/cua-mcp/README.md)
+Connect `dsh --profile cua-mcp` in your global OpenCode configuration. Merge the `mcp.servers.dsh-cua` entry below into the existing configuration. `DSH_CUA_CONSENT=elicit` prompts the user when a new request needs approval. [DSH CUA MCP documentation](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/computer-use/cua-mcp/README.md)
 
 ```json
 {
@@ -94,8 +94,8 @@ Run `npm test`. The tests use a temporary permission store and cover application
 
 ## Acknowledgments
 
-- Thanks to the **DeepSeek Harness (DSH)** team and contributors for the harness and its `cua-mcp` profile, which let OpenCode connect to desktop automation through MCP. The sidebar cursor is adapted from DSH's `cursor-outline` icon. This project retains the upstream copyright and MIT license notice. [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) · [Icon source](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/client/ui-primitives/src/client/icons/artwork.ts)
-- Thanks to the **dsh-cua** maintainers and contributors for the native desktop automation API, application authorization, MCP integration, and documentation. This plugin's permission panels use dsh-cua's authorization records, and the Chinese and English skills draw on the upstream operating guide. [dsh-cua](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/packages/computer-use/cua) · [dsh-cua MCP](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/packages/computer-use/cua-mcp)
+- Thanks to the **DeepSeek Harness (DSH)** team and contributors for the harness and its `cua-mcp` profile, which let OpenCode connect to desktop automation through MCP. The sidebar cursor is adapted from DSH's `cursor-outline` icon. This project retains the upstream copyright and MIT license notice. [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) · [Icon source](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/client/ui-primitives/src/client/icons/artwork.ts)
+- Thanks to the **dsh-cua** maintainers and contributors for the native desktop automation API, application authorization, MCP integration, and documentation. This plugin's permission panels use dsh-cua's authorization records, and the Chinese and English skills draw on the upstream operating guide. [dsh-cua](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4/packages/computer-use/cua) · [dsh-cua MCP](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4/packages/computer-use/cua-mcp)
 - Thanks to the **OpenCode** team and contributors for the plugin APIs used by the Desktop and TUI panels and for skill registration. [OpenCode plugin documentation](https://opencode.ai/docs/build/plugins)
 
 ## License

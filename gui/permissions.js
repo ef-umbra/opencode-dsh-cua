@@ -34,7 +34,7 @@ module.exports = async function managePermissions(options) {
   const packageDir = options.dshPackageDir || defaultPackageDirectory()
   if (!isAbsolute(packageDir)) throw failure("INVALID_PACKAGE_DIR")
   const requireDsh = createRequire(join(packageDir, "package.json"))
-  const supportedVersion = "0.3.0-rc.3"
+  const supportedVersions = ["0.3.0-rc.3", "0.3.0-rc.4"]
   let cuaVersion, atomicVersion
   try {
     cuaVersion = requireDsh("@deepseek-ai/dsh-cua/package.json").version
@@ -43,8 +43,8 @@ module.exports = async function managePermissions(options) {
     if (error.code !== "MODULE_NOT_FOUND") throw error
     throw failure("PACKAGE_MISSING")
   }
-  if (cuaVersion !== supportedVersion || atomicVersion !== supportedVersion) {
-    throw failure("UNSUPPORTED_VERSION", { supported: supportedVersion, cua: cuaVersion, atomic: atomicVersion })
+  if (cuaVersion !== atomicVersion || !supportedVersions.includes(cuaVersion)) {
+    throw failure("UNSUPPORTED_VERSION", { supported: supportedVersions.join(" / "), cua: cuaVersion, atomic: atomicVersion })
   }
   const { withFileLock, writeFileAtomic } = requireDsh("@deepseek-ai/dsh-atomic-write")
   const unit = `cua_permissions_${hash(profileDirectory)}`
