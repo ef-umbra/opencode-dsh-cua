@@ -70,6 +70,24 @@ Desktop and TUI share the local `cua-mcp` permission store. The panel shows sess
 | Revoke access (**取消授权**) | Remove persistent and session grants and save a denial. Native operations already in progress can finish, after which existing handles become invalid. |
 | Ask again (**再次询问**) | Clear the denial. With `elicit` enabled, the next access request prompts the user. An application with only a denial temporarily disappears from the list after it is cleared. |
 
+## Screenshots
+
+### Desktop
+
+On the new session screen, click **自动电脑操作** at the bottom of the left sidebar. The red outline and arrow mark the entry.
+
+![OpenCode Desktop in dark mode with a red outline and arrow marking the computer-use entry](docs/images/desktop-entry.png)
+
+The permissions panel groups apps by access status. Use the switches to grant persistent access or revoke access, and choose **刷新** to reload the permission store. The screenshot uses sample app names.
+
+![Desktop permissions panel showing session grants, persistent grants, and other permission states](docs/images/desktop-permissions.png)
+
+### TUI
+
+Enter `/dsh-cua` to open the permission list. Search for an app and press Enter to see the available actions. The screenshot uses sample app names.
+
+![TUI permission list showing the search field, sample apps, and permission states](docs/images/tui-permissions.png)
+
 ## Development and verification
 
 Run `npm test`. The tests use a temporary permission store and cover application aliases, permission changes, asking again, concurrent writes, and unsupported store versions. Point `DSH_TEST_PACKAGE_DIR` to the installed DSH package if it is in a custom location. See the [development conventions](AGENTS.md) before contributing.
